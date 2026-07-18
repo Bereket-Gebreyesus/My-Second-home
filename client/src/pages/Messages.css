@@ -1,0 +1,77 @@
+.messages-page {
+  padding: 2rem 0 4rem;
+}
+
+.messages-page h1 {
+  color: var(--navy);
+}
+
+.messages-sub {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.message-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 1rem;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 0.85rem;
+}
+
+.message-row.unread {
+  border-color: rgba(232, 93, 4, 0.45);
+  background: var(--brand-soft);
+}
+
+.message-row img {
+  width: 88px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.message-meta span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.message-subject {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.message-text {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+
+.message-listing {
+  display: inline-block;
+  margin-top: 0.55rem;
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 560px) {
+  .message-row {
+    grid-template-columns: 1fr;
+  }
+}

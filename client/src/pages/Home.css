@@ -1,0 +1,259 @@
+.hero {
+  position: relative;
+  min-height: min(92vh, 760px);
+  display: flex;
+  align-items: flex-end;
+  padding: 6rem 0 3.5rem;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.hero-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(26, 28, 30, 0.25) 0%, rgba(26, 28, 30, 0.55) 45%, rgba(26, 28, 30, 0.82) 100%),
+    linear-gradient(90deg, rgba(30, 58, 95, 0.35), transparent 55%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.hero-brand {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.hero-brand::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: 0.35rem;
+  border-radius: 4px;
+  background: var(--brand);
+  vertical-align: middle;
+  animation: softPulse 2.4s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  font-weight: 700;
+  max-width: 18ch;
+  margin-bottom: 0.75rem;
+}
+
+.hero-sub {
+  max-width: 36rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.hero-search {
+  max-width: 980px;
+}
+
+.landlord-cta {
+  padding-top: 0;
+  margin-top: -1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.landlord-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.landlord-cta h2 {
+  font-size: 1.35rem;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+
+.landlord-cta p {
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+.landlord-cta-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.city-tile {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.city-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.city-tile:hover img {
+  transform: scale(1.05);
+}
+
+.city-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(20, 24, 30, 0.78));
+}
+
+.city-tile-info {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.city-tile-info strong {
+  font-family: var(--display);
+  font-size: 1.2rem;
+}
+
+.city-tile-info span {
+  font-size: 0.88rem;
+  opacity: 0.9;
+}
+
+.section-cta {
+  margin-top: 1.75rem;
+}
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 1.25rem;
+}
+
+.latest-section {
+  background: linear-gradient(180deg, transparent, rgba(232, 93, 4, 0.04));
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.steps article {
+  padding-right: 1rem;
+}
+
+.step-num {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  color: var(--brand);
+  font-size: 1.1rem;
+  margin-bottom: 0.65rem;
+}
+
+.steps h3 {
+  font-size: 1.2rem;
+  color: var(--navy);
+  margin-bottom: 0.45rem;
+}
+
+.steps p {
+  color: var(--muted);
+}
+
+.safety {
+  padding-top: 0;
+}
+
+.safety-inner {
+  border-radius: 18px;
+  padding: 2rem;
+  background:
+    linear-gradient(135deg, rgba(30, 58, 95, 0.06), rgba(232, 93, 4, 0.08)),
+    #fff;
+  border: 1.5px solid var(--line);
+}
+
+.safety h2 {
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.safety p {
+  color: var(--ink-soft);
+  max-width: 48rem;
+}
+
+@media (max-width: 900px) {
+  .city-grid,
+  .listings-grid,
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: auto;
+    padding-top: 4.5rem;
+  }
+
+  .city-grid,
+  .listings-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}

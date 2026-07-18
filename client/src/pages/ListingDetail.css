@@ -1,0 +1,236 @@
+.detail-page {
+  padding: 1.5rem 0 4rem;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.back-link:hover {
+  color: var(--brand);
+}
+
+.detail-gallery {
+  margin-bottom: 1.75rem;
+}
+
+.detail-hero-img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.thumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  overflow-x: auto;
+}
+
+.thumbs button {
+  border: 2px solid transparent;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 88px;
+  height: 66px;
+  flex-shrink: 0;
+  background: none;
+}
+
+.thumbs button.active {
+  border-color: var(--brand);
+}
+
+.thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.detail-head .badge {
+  margin-bottom: 0.65rem;
+}
+
+.detail-head h1 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+
+.detail-loc {
+  color: var(--muted);
+}
+
+.detail-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 1.75rem 0;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-stats strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  color: var(--navy);
+}
+
+.detail-stats span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.detail-block {
+  margin-bottom: 1.75rem;
+}
+
+.detail-block h2 {
+  font-size: 1.15rem;
+  color: var(--navy);
+  margin-bottom: 0.65rem;
+}
+
+.detail-block p {
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+}
+
+.amenity-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.amenity-list li {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.cost-list {
+  margin: 0;
+}
+
+.cost-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cost-list dt {
+  color: var(--muted);
+}
+
+.cost-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.contact-panel {
+  position: sticky;
+  top: 88px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.contact-price {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--navy);
+  margin-bottom: 0.85rem;
+}
+
+.contact-price span {
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 0.25rem;
+}
+
+.landlord-box {
+  margin: 1.15rem 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.landlord-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.landlord-name {
+  font-weight: 800;
+  margin: 0.2rem 0;
+}
+
+.landlord-bio {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.contact-form h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+  color: var(--navy);
+}
+
+.contact-form .field {
+  margin-bottom: 0.75rem;
+}
+
+.login-hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.login-hint a {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-panel {
+    position: static;
+  }
+
+  .detail-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}

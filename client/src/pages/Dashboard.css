@@ -1,0 +1,95 @@
+.dashboard {
+  padding: 2rem 0 4rem;
+}
+
+.dash-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.dash-head h1 {
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+
+.dash-head p {
+  color: var(--muted);
+}
+
+.dash-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.dash-tabs button {
+  border: none;
+  background: none;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.dash-tabs button.active {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+
+.mine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mine-row {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 0.75rem;
+}
+
+.mine-row img {
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.mine-row h3 {
+  font-family: var(--font);
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.mine-row p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.mine-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .mine-row {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .mine-actions {
+    grid-column: 1 / -1;
+  }
+}

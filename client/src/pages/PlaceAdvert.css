@@ -1,0 +1,68 @@
+.place-page {
+  padding: 2rem 0 4rem;
+}
+
+.place-head {
+  max-width: 40rem;
+  margin-bottom: 1.75rem;
+}
+
+.place-head h1 {
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+
+.place-head p {
+  color: var(--muted);
+}
+
+.place-form {
+  max-width: 760px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.place-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.amenities {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem 1rem;
+}
+
+.amenities legend {
+  padding-inline: 0.35rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.amenity-picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.amenity-picks label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .place-grid,
+  .amenity-picks {
+    grid-template-columns: 1fr;
+  }
+}
