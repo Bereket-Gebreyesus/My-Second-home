@@ -17,6 +17,10 @@ English-language room, studio and apartment rental marketplace inspired by [Kame
 - Listing detail pages with photo gallery and landlord contact
 - Auth (register / login), favourites, messages
 - Place free adverts and manage them from your dashboard
+- Image uploads via Cloudinary (with optional URL paste fallback)
+- Housing filters: stay length, registration, pets, internet, who the home suits
+- Seeker profiles, saved searches, two-way inbox, similar homes and recently viewed
+- How it works and safety pages
 
 ## Prerequisites
 
@@ -25,15 +29,21 @@ English-language room, studio and apartment rental marketplace inspired by [Kame
 
 ## Setup
 
-1. Put your MongoDB URI in `server/.env`:
+1. Put your MongoDB URI (and optional Cloudinary keys) in `server/.env`:
 
 ```env
 PORT=5000
 MONGODB_URI=mongodb+srv://USER:PASS@cluster.mongodb.net/my-second-home?retryWrites=true&w=majority
 JWT_SECRET=change-me-to-a-long-random-string
 CLIENT_URL=http://localhost:5173
+
+# Optional — enables file uploads on Place advert
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
 ```
 
+Get Cloudinary credentials from [console.cloudinary.com](https://console.cloudinary.com) → Dashboard (Cloud name, API Key, API Secret).
 2. Install and run:
 
 ```bash

@@ -4,6 +4,10 @@ import { protect, optionalAuth } from '../middleware/auth.js';
 
 const router = express.Router();
 
+function escapeReg(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 const CITIES = [
   'Amsterdam',
   'Rotterdam',
@@ -46,6 +50,12 @@ router.get('/', optionalAuth, async (req, res) => {
       minSize,
       furnished,
       genderPreference,
+      rentalTerm,
+      suitableFor,
+      pets,
+      registration,
+      internet,
+      availableBy,
       q,
       sort = 'newest',
       page = 1,
@@ -54,7 +64,7 @@ router.get('/', optionalAuth, async (req, res) => {
 
     const filter = { status: 'active' };
 
-    if (city) filter.city = new RegExp(`^${city.trim()}$`, 'i');
+    if (city) filter.city = new RegExp(`^${escapeReg(city.trim())}$`, 'i');
     if (propertyType && propertyType !== 'all') filter.propertyType = propertyType;
     if (maxRent) filter.rent = { ...filter.rent, $lte: Number(maxRent) };
     if (minRent) filter.rent = { ...filter.rent, $gte: Number(minRent) };
@@ -63,7 +73,16 @@ router.get('/', optionalAuth, async (req, res) => {
     if (genderPreference && genderPreference !== 'any') {
       filter.genderPreference = { $in: [genderPreference, 'any'] };
     }
-    if (q) filter.$text = { $search: q };
+    if (rentalTerm && rentalTerm !== 'all') filter.rentalTerm = rentalTerm;
+    if (suitableFor) filter.suitableFor = suitableFor;
+    if (pets === 'true') filter.petsAllowed = true;
+    if (registration === 'true') filter.registrationAllowed = true;
+    if (internet === 'true') filter.internetIncluded = true;
+    if (availableBy) filter.availableFrom = { $lte: new Date(availableBy) };
+    if (q) {
+      const pattern = new RegExp(escapeReg(q.trim()), 'i');
+      filter.$or = [{ title: pattern }, { description: pattern }, { neighborhood: pattern }, { city: pattern }];
+    }
 
     let sortOpt = { createdAt: -1 };
     if (sort === 'price_asc') sortOpt = { rent: 1 };
@@ -173,6 +192,14 @@ router.put('/:id', protect, async (req, res) => {
       'rooms',
       'furnished',
       'genderPreference',
+      'rentalTerm',
+      'suitableFor',
+      'petsAllowed',
+      'smokingAllowed',
+      'registrationAllowed',
+      'internetIncluded',
+      'occupants',
+      'energyLabel',
       'availableFrom',
       'images',
       'amenities',

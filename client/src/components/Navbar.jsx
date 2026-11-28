@@ -1,10 +1,30 @@
-import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
+import { api } from '../api';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [unread, setUnread] = useState(0);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!user) {
+      setUnread(0);
+      return;
+    }
+    api
+      .unreadCount()
+      .then((data) => setUnread(data.count || 0))
+      .catch(() => setUnread(0));
+  }, [user, location.pathname]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
 
   return (
     <header className="nav">
@@ -21,17 +41,35 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="nav-links" aria-label="Primary">
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label="Open menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          Menu
+        </button>
+
+        <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Primary">
           <NavLink to="/search">Rent</NavLink>
           <NavLink to="/place-advert">Rent out</NavLink>
-          {user && <NavLink to="/messages">Messages</NavLink>}
-          {user && <NavLink to="/dashboard">My account</NavLink>}
+          <NavLink to="/how-it-works">How it works</NavLink>
+          <NavLink to="/safety">Safety</NavLink>
+          {user && (
+            <NavLink to="/messages">
+              Messages
+              {unread > 0 && <span className="nav-count">{unread}</span>}
+            </NavLink>
+          )}
+          {user && <NavLink to="/dashboard">Account</NavLink>}
         </nav>
 
         <div className="nav-actions">
           {user ? (
             <>
-              <span className="nav-user">{user.name.split(' ')[0]}</span>
+              <Link to="/profile" className="nav-user">
+                {user.name.split(' ')[0]}
+              </Link>
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"

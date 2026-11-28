@@ -41,9 +41,14 @@ export default function Dashboard() {
             <h1>Hi, {user.name.split(' ')[0]}</h1>
             <p>Manage your favourites, adverts and messages.</p>
           </div>
-          <Link to="/place-advert" className="btn btn-primary">
-            Place advert
-          </Link>
+          <div className="dash-actions">
+            <Link to="/profile" className="btn btn-secondary">
+              Edit profile
+            </Link>
+            <Link to="/place-advert" className="btn btn-primary">
+              Place advert
+            </Link>
+          </div>
         </header>
 
         <div className="dash-tabs">

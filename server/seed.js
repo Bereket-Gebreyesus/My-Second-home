@@ -365,7 +365,19 @@ async function seed() {
     role: 'seeker',
     phone: '+31 6 8765 4321',
     bio: 'Looking for a room near campus.',
+    occupation: 'Master student',
+    age: 24,
+    languages: ['English', 'Dutch'],
+    city: 'Amsterdam',
+    lookingFor: 'A furnished room close to campus, available this autumn.',
   });
+
+  const audiences = [
+    ['students', 'expats'],
+    ['professionals'],
+    ['students', 'couples'],
+    ['expats', 'professionals'],
+  ];
 
   const docs = listings.map((l, i) => ({
     ...l,
@@ -373,6 +385,14 @@ async function seed() {
     images: images[l.propertyType] || images.room,
     availableFrom: new Date(Date.now() + i * 86400000 * 2),
     status: 'active',
+    rentalTerm: ['long', 'flexible', 'short'][i % 3],
+    suitableFor: audiences[i % audiences.length],
+    petsAllowed: i % 4 === 0,
+    smokingAllowed: false,
+    registrationAllowed: i % 5 !== 0,
+    internetIncluded: i % 2 === 0,
+    occupants: (i % 4) + 1,
+    energyLabel: ['A', 'B', 'C', 'B', 'A'][i % 5],
   }));
 
   await Listing.insertMany(docs);

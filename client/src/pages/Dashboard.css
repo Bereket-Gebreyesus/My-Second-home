@@ -20,6 +20,12 @@
   color: var(--muted);
 }
 
+.dash-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
 .dash-tabs {
   display: flex;
   gap: 0.35rem;

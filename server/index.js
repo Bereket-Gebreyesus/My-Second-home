@@ -6,8 +6,12 @@ import mongoose from 'mongoose';
 import authRoutes from './routes/auth.js';
 import listingRoutes from './routes/listings.js';
 import messageRoutes from './routes/messages.js';
+import uploadRoutes from './routes/uploads.js';
+import searchRoutes from './routes/searches.js';
+import { configureCloudinary, isCloudinaryConfigured } from './config/cloudinary.js';
 
 dotenv.config();
+configureCloudinary();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -28,6 +32,8 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/listings', listingRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/uploads', uploadRoutes);
+app.use('/api/searches', searchRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
@@ -41,6 +47,11 @@ async function start() {
   }
   await mongoose.connect(uri);
   console.log('MongoDB connected');
+  console.log(
+    isCloudinaryConfigured()
+      ? 'Cloudinary configured — image uploads enabled'
+      : 'Cloudinary not configured — set CLOUDINARY_* in .env to enable uploads'
+  );
   app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
 }
 

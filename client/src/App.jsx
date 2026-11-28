@@ -9,6 +9,9 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import PlaceAdvert from './pages/PlaceAdvert';
 import Messages from './pages/Messages';
+import HowItWorks from './pages/HowItWorks';
+import Safety from './pages/Safety';
+import Profile from './pages/Profile';
 
 export default function App() {
   return (
@@ -23,6 +26,9 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/place-advert" element={<PlaceAdvert />} />
         <Route path="/messages" element={<Messages />} />
+        <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="/safety" element={<Safety />} />
+        <Route path="/profile" element={<Profile />} />
       </Routes>
       <Footer />
     </div>

@@ -24,6 +24,21 @@ const listingSchema = new mongoose.Schema(
       enum: ['any', 'male', 'female'],
       default: 'any',
     },
+    rentalTerm: {
+      type: String,
+      enum: ['short', 'long', 'flexible'],
+      default: 'flexible',
+    },
+    suitableFor: {
+      type: [String],
+      default: [],
+    },
+    petsAllowed: { type: Boolean, default: false },
+    smokingAllowed: { type: Boolean, default: false },
+    registrationAllowed: { type: Boolean, default: true },
+    internetIncluded: { type: Boolean, default: false },
+    occupants: { type: Number, default: 1 },
+    energyLabel: { type: String, default: '' },
     availableFrom: { type: Date, default: Date.now },
     images: {
       type: [String],

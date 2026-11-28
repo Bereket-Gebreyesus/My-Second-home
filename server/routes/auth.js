@@ -68,12 +68,24 @@ router.get('/me', protect, async (req, res) => {
 
 router.put('/me', protect, async (req, res) => {
   try {
-    const { name, phone, bio, role, avatar } = req.body;
+    const { name, phone, bio, role, avatar, occupation, age, languages, city, lookingFor } = req.body;
     if (name !== undefined) req.user.name = name;
     if (phone !== undefined) req.user.phone = phone;
     if (bio !== undefined) req.user.bio = bio;
     if (role !== undefined) req.user.role = role;
     if (avatar !== undefined) req.user.avatar = avatar;
+    if (occupation !== undefined) req.user.occupation = occupation;
+    if (age !== undefined) req.user.age = age === '' ? undefined : Number(age);
+    if (city !== undefined) req.user.city = city;
+    if (lookingFor !== undefined) req.user.lookingFor = lookingFor;
+    if (languages !== undefined) {
+      req.user.languages = Array.isArray(languages)
+        ? languages
+        : String(languages)
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+    }
     await req.user.save();
     res.json({ user: req.user.toPublic() });
   } catch (err) {

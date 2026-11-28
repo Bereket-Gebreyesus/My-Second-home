@@ -3,13 +3,16 @@ import { useSearchParams } from 'react-router-dom';
 import ListingCard from '../components/ListingCard';
 import SearchBar from '../components/SearchBar';
 import { api } from '../api';
+import { useAuth } from '../context/AuthContext';
 import './Search.css';
 
 export default function Search() {
+  const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const [data, setData] = useState({ items: [], total: 0, pages: 1, page: 1 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [savedNote, setSavedNote] = useState('');
 
   const query = useMemo(
     () => ({
@@ -18,6 +21,12 @@ export default function Search() {
       maxRent: params.get('maxRent') || '',
       minSize: params.get('minSize') || '',
       furnished: params.get('furnished') || '',
+      rentalTerm: params.get('rentalTerm') || '',
+      suitableFor: params.get('suitableFor') || '',
+      pets: params.get('pets') || '',
+      registration: params.get('registration') || '',
+      internet: params.get('internet') || '',
+      genderPreference: params.get('genderPreference') || '',
       sort: params.get('sort') || 'newest',
       page: params.get('page') || '1',
       q: params.get('q') || '',
@@ -51,6 +60,22 @@ export default function Search() {
     else next.set(key, value);
     if (key !== 'page') next.delete('page');
     setParams(next);
+  };
+
+  const saveThisSearch = async () => {
+    if (!user) {
+      window.location.href = '/login?next=/search';
+      return;
+    }
+    const filters = { ...query };
+    delete filters.page;
+    delete filters.sort;
+    try {
+      await api.saveSearch({ query: filters });
+      setSavedNote('Search saved to your profile.');
+    } catch (err) {
+      setSavedNote(err.message);
+    }
   };
 
   return (
@@ -114,6 +139,42 @@ export default function Search() {
                 onChange={(e) => update('minSize', e.target.value)}
               />
             </div>
+            <div className="field">
+              <label htmlFor="term-f">Stay</label>
+              <select
+                id="term-f"
+                value={query.rentalTerm || 'all'}
+                onChange={(e) => update('rentalTerm', e.target.value)}
+              >
+                <option value="all">Any length</option>
+                <option value="short">Short stay</option>
+                <option value="long">Long stay</option>
+                <option value="flexible">Flexible</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="who-f">Suitable for</label>
+              <select
+                id="who-f"
+                value={query.suitableFor || ''}
+                onChange={(e) => update('suitableFor', e.target.value)}
+              >
+                <option value="">Anyone</option>
+                <option value="students">Students</option>
+                <option value="expats">Expats</option>
+                <option value="professionals">Professionals</option>
+                <option value="couples">Couples</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="q-f">Keyword</label>
+              <input
+                id="q-f"
+                value={query.q}
+                placeholder="Neighbourhood, canal…"
+                onChange={(e) => update('q', e.target.value)}
+              />
+            </div>
             <label className="check">
               <input
                 type="checkbox"
@@ -122,6 +183,34 @@ export default function Search() {
               />
               Furnished only
             </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={query.registration === 'true'}
+                onChange={(e) => update('registration', e.target.checked ? 'true' : '')}
+              />
+              Registration possible
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={query.pets === 'true'}
+                onChange={(e) => update('pets', e.target.checked ? 'true' : '')}
+              />
+              Pets allowed
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={query.internet === 'true'}
+                onChange={(e) => update('internet', e.target.checked ? 'true' : '')}
+              />
+              Internet included
+            </label>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={saveThisSearch}>
+              Save this search
+            </button>
+            {savedNote && <p className="save-note">{savedNote}</p>}
           </aside>
 
           <section>

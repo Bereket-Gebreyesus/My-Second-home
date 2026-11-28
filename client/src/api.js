@@ -6,7 +6,7 @@ function getToken() {
 
 async function request(path, options = {}) {
   const headers = {
-    'Content-Type': 'application/json',
+    ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
     ...(options.headers || {}),
   };
   const token = getToken();
@@ -45,6 +45,19 @@ export const api = {
   getMessages: () => request('/messages'),
   sendMessage: (body) => request('/messages', { method: 'POST', body: JSON.stringify(body) }),
   markRead: (id) => request(`/messages/${id}/read`, { method: 'PATCH' }),
+
+  unreadCount: () => request('/messages/unread-count'),
+
+  getSavedSearches: () => request('/searches'),
+  saveSearch: (body) => request('/searches', { method: 'POST', body: JSON.stringify(body) }),
+  deleteSearch: (id) => request(`/searches/${id}`, { method: 'DELETE' }),
+
+  uploadStatus: () => request('/uploads/status'),
+  uploadImages: (files) => {
+    const formData = new FormData();
+    [...files].forEach((file) => formData.append('images', file));
+    return request('/uploads', { method: 'POST', body: formData });
+  },
 };
 
 export function formatRent(n) {
@@ -66,4 +79,9 @@ export function formatDate(d) {
 export function propertyLabel(type) {
   const map = { room: 'Room', studio: 'Studio', apartment: 'Apartment', house: 'House' };
   return map[type] || type;
+}
+
+export function termLabel(term) {
+  const map = { short: 'Short stay', long: 'Long stay', flexible: 'Flexible' };
+  return map[term] || '';
 }

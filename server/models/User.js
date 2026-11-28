@@ -10,6 +10,11 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, default: '' },
     bio: { type: String, default: '' },
     avatar: { type: String, default: '' },
+    occupation: { type: String, default: '' },
+    age: { type: Number },
+    languages: { type: [String], default: [] },
+    city: { type: String, default: '' },
+    lookingFor: { type: String, default: '' },
     favorites: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Listing' }],
   },
   { timestamps: true }
@@ -34,6 +39,11 @@ userSchema.methods.toPublic = function toPublic() {
     phone: this.phone,
     bio: this.bio,
     avatar: this.avatar,
+    occupation: this.occupation,
+    age: this.age,
+    languages: this.languages,
+    city: this.city,
+    lookingFor: this.lookingFor,
     favorites: this.favorites,
     createdAt: this.createdAt,
   };

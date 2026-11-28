@@ -1,20 +1,21 @@
 :root {
-  --bg: #f7f4ef;
-  --bg-elevated: #ffffff;
-  --ink: #1a1c1e;
-  --ink-soft: #4a5158;
-  --muted: #6b737b;
-  --line: #e4ddd3;
+  --bg: #f3efe8;
+  --bg-elevated: #fffcf8;
+  --ink: #1c1917;
+  --ink-soft: #44403c;
+  --muted: #78716c;
+  --line: #e7e0d6;
   --brand: #e85d04;
-  --brand-dark: #c44d03;
-  --brand-soft: #fff0e6;
-  --navy: #1e3a5f;
+  --brand-dark: #c2410c;
+  --brand-soft: #fff1e6;
+  --navy: #1c2b24;
+  --sage: #3f6f5b;
   --success: #2d6a4f;
   --danger: #c1121f;
-  --shadow: 0 12px 40px rgba(30, 58, 95, 0.08);
-  --radius: 12px;
-  --font: 'Manrope', system-ui, sans-serif;
-  --display: 'Sora', 'Manrope', system-ui, sans-serif;
+  --shadow: 0 18px 50px rgba(28, 43, 36, 0.08);
+  --radius: 16px;
+  --font: 'Outfit', system-ui, sans-serif;
+  --display: 'Fraunces', Georgia, serif;
   --max: 1180px;
 }
 
@@ -94,7 +95,7 @@ p {
   justify-content: center;
   gap: 0.5rem;
   border: none;
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 0.75rem 1.35rem;
   font-weight: 700;
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
@@ -257,6 +258,41 @@ p {
 
 .fade-up-delay-2 {
   animation: fadeUp 0.85s ease 0.28s both;
+}
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem 1.15rem;
+}
+
+.page-intro {
+  padding: 2.5rem 0 0.5rem;
+}
+
+.page-intro h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--navy);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.45rem;
+}
+
+.page-intro p {
+  color: var(--muted);
+  max-width: 38rem;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 900px) {
+  .listings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .listings-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

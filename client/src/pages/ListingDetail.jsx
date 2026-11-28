@@ -1,8 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api, formatDate, formatRent, propertyLabel } from '../api';
+import ListingCard from '../components/ListingCard';
+import { api, formatDate, formatRent, propertyLabel, termLabel } from '../api';
 import { useAuth } from '../context/AuthContext';
+import { rememberListing } from '../recent';
 import './ListingDetail.css';
+
+const PROMPTS = [
+  'Hi, I would like to schedule a viewing. I am free on weekday evenings.',
+  'Is municipal registration possible at this address?',
+  'Could you tell me about the current housemates and house rules?',
+];
 
 export default function ListingDetail() {
   const { id } = useParams();
@@ -14,18 +22,43 @@ export default function ListingDetail() {
   const [subject, setSubject] = useState('');
   const [status, setStatus] = useState('');
   const [sending, setSending] = useState(false);
+  const [similar, setSimilar] = useState([]);
 
   useEffect(() => {
+    setListing(null);
+    setSimilar([]);
+    setError('');
     api
       .getListing(id)
       .then((d) => {
         setListing(d.listing);
         setSubject(`Interest in: ${d.listing.title}`);
+        rememberListing(d.listing);
+        api
+          .getListings({ city: d.listing.city, limit: 4 })
+          .then((result) => {
+            setSimilar((result.items || []).filter((item) => item._id !== id).slice(0, 3));
+          })
+          .catch(() => setSimilar([]));
       })
       .catch((err) => setError(err.message));
   }, [id]);
 
   const fav = user?.favorites?.some((f) => String(f) === String(id));
+
+  const share = async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: listing?.title, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        setStatus('Link copied.');
+      }
+    } catch {
+      /* user cancelled share */
+    }
+  };
 
   const send = async (e) => {
     e.preventDefault();
@@ -154,7 +187,45 @@ export default function ListingDetail() {
                   <dt>Gender preference</dt>
                   <dd style={{ textTransform: 'capitalize' }}>{listing.genderPreference}</dd>
                 </div>
+                {termLabel(listing.rentalTerm) && (
+                  <div>
+                    <dt>Stay</dt>
+                    <dd>{termLabel(listing.rentalTerm)}</dd>
+                  </div>
+                )}
+                {listing.energyLabel && (
+                  <div>
+                    <dt>Energy label</dt>
+                    <dd>{listing.energyLabel}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Housemates</dt>
+                  <dd>{listing.occupants || 'Not specified'}</dd>
+                </div>
               </dl>
+            </div>
+
+            <div className="detail-block">
+              <h2>House rules</h2>
+              <ul className="amenity-list">
+                {[
+                  listing.registrationAllowed === true && 'Registration possible',
+                  listing.registrationAllowed === false && 'No registration',
+                  listing.internetIncluded === true && 'Internet included',
+                  listing.petsAllowed === true && 'Pets allowed',
+                  listing.petsAllowed === false && 'No pets',
+                  listing.smokingAllowed === false && 'No smoking',
+                  listing.smokingAllowed === true && 'Smoking allowed',
+                  ...(listing.suitableFor || []),
+                ]
+                  .filter(Boolean)
+                  .map((rule) => (
+                    <li key={rule} style={{ textTransform: 'capitalize' }}>
+                      {rule}
+                    </li>
+                  ))}
+              </ul>
             </div>
           </section>
 
@@ -163,13 +234,18 @@ export default function ListingDetail() {
               {formatRent(listing.rent)}
               <span>/month</span>
             </p>
-            <button
-              type="button"
-              className="btn btn-secondary btn-block"
-              onClick={() => (user ? toggleFavorite(listing._id) : (window.location.href = '/login'))}
-            >
-              {fav ? 'Saved to favourites' : 'Save to favourites'}
-            </button>
+            <div className="panel-actions">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => (user ? toggleFavorite(listing._id) : (window.location.href = '/login'))}
+              >
+                {fav ? 'Saved' : 'Save'}
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={share}>
+                Share
+              </button>
+            </div>
 
             <div className="landlord-box">
               <p className="landlord-label">Listed by</p>
@@ -184,6 +260,18 @@ export default function ListingDetail() {
                   <Link to={`/login?next=/listings/${id}`}>Log in</Link> to send a message.
                 </p>
               )}
+              {user && !user.bio && (
+                <p className="login-hint">
+                  <Link to="/profile">Add a short profile</Link> so the landlord knows who is writing.
+                </p>
+              )}
+              <div className="prompt-row">
+                {PROMPTS.map((prompt) => (
+                  <button key={prompt} type="button" onClick={() => setMsg(prompt)}>
+                    {prompt.slice(0, 28)}…
+                  </button>
+                ))}
+              </div>
               <div className="field">
                 <label htmlFor="subject">Subject</label>
                 <input
@@ -215,6 +303,17 @@ export default function ListingDetail() {
             </form>
           </aside>
         </div>
+
+        {!!similar.length && (
+          <section className="similar">
+            <h2>More homes in {listing.city}</h2>
+            <div className="listings-grid">
+              {similar.map((item) => (
+                <ListingCard key={item._id} listing={item} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );
